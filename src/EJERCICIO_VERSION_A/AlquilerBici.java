@@ -1,4 +1,4 @@
-package EJERCICIO_VERSION_B;
+package EJERCICIO_VERSION_A;
 
 import java.util.Scanner;
 
