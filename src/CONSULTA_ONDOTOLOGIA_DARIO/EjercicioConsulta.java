@@ -64,6 +64,7 @@ public class EjercicioConsulta {
 
                         pacientes[numeroPacientes - 1] = null;
                         numeroPacientes--;
+
                     } else {
                         consulta = null;
                         System.out.println("No hay pacientes en la sala de espera.");
