@@ -5,13 +5,10 @@ MENU
         3. MUESTRA LA LISTA DE ESPERA
         4. ENTRA ALGUIEN DE URGENCIA
         5. SALIR
-    CONSULTA CON 10 SILLAS (ARRAY DE 10), QUEREMOS ATENDER POR ORDEN DE LLEGADA, CUANDO ENTRA UNA PERSONA EN LA LISTA, POR ORDEN DE LLEGADA
-    SI PASA A LA SALA SALE DE LA LISTA Y AVANZAN TODOS.
-    SI LLEGA DE URGENCIAS SE EMPUJA HACIA ABAJO.
-    CONSULTA D UN MEDICO (LISTA D ESPERA)
  */
 
 package CONSULTA_ONDOTOLOGIA_DARIO;
+
 import java.util.Scanner;
 
 public class EjercicioConsulta {
@@ -21,7 +18,7 @@ public class EjercicioConsulta {
         int opcion;
         String[] pacientes = new String[SILLAS_MAXIMAS];
         String consulta = null;
-        int numeroPacientes = 0, pacientesConsulta = 0;
+        int numeroPacientes = 0;
         Scanner sc = new Scanner(System.in);
 
 
@@ -55,22 +52,45 @@ public class EjercicioConsulta {
                         System.out.println((i + 1) + " " + pacientes[i]);
                     }
                     break;
+
                 case 3:
-                    for (int i = 0; i < pacientes.length; i++) {
-                        consulta = pacientes[pacientesConsulta];
-                        pacientes [i] = pacientes[i+1];
-                        pacientes[pacientesConsulta] = null;
+                    if (numeroPacientes > 0) {
+                        consulta = pacientes[0];
+                        System.out.println("Pasa a consulta: " + consulta);
+
+                        for (int i = 0; i < numeroPacientes - 1; i++) {
+                            pacientes[i] = pacientes[i + 1];
+                        }
+
+                        pacientes[numeroPacientes - 1] = null;
+                        numeroPacientes--;
+                    } else {
+                        consulta = null;
+                        System.out.println("No hay pacientes en la sala de espera.");
                     }
                     break;
+
                 case 4:
+
+                    System.out.print("Introduce el paciente de urgencia: ");
+                    String[] nuevo = new String[numeroPacientes + 1];
+                    nuevo[0] = sc.nextLine();
+
+                    for (int i = 0; i < numeroPacientes; i++) {
+                        nuevo[i + 1] = pacientes[i];
+                    }
+
+                    pacientes = nuevo;
+                    numeroPacientes++;
                     break;
+
                 case 0:
                     System.out.println("Saliendo del programa....");
                     System.out.println("Has salido del programa");
                     break;
+
                 default:
                     System.out.println("Elige una opcion del 0-4");
-                    System.exit(0);
             }
 
         } while (opcion != 0);
