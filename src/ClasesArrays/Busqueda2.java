@@ -1,3 +1,5 @@
+package ClasesArrays;
+
 import java.util.Scanner;
 
 /*

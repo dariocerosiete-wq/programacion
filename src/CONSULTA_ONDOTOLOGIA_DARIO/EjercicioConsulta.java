@@ -9,6 +9,7 @@ MENU
 
 package CONSULTA_ONDOTOLOGIA_DARIO;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class EjercicioConsulta {
@@ -18,7 +19,7 @@ public class EjercicioConsulta {
         int opcion;
         String[] pacientes = new String[SILLAS_MAXIMAS];
         String consulta = null;
-        int numeroPacientes = 0;
+        int numeroPacientes = 0, numUrgencias = 0;
         Scanner sc = new Scanner(System.in);
 
 
@@ -74,15 +75,21 @@ public class EjercicioConsulta {
                 case 4:
 
                     System.out.print("Introduce el paciente de urgencia: ");
-                    String[] nuevo = new String[numeroPacientes + 1];
-                    nuevo[0] = sc.nextLine();
+                    String[] nuevo = Arrays.copyOf(pacientes, numeroPacientes + 1);
 
-                    for (int i = 0; i < numeroPacientes; i++) {
-                        nuevo[i + 1] = pacientes[i];
+                    for (int i = 0; i < numUrgencias; i++) {
+                        nuevo [i] = pacientes [i];
+                    }
+
+                    nuevo[numUrgencias] = sc.nextLine();
+
+                    for (int i = numUrgencias; i < numeroPacientes; i++) {
+                        nuevo[i] = pacientes[i];
                     }
 
                     pacientes = nuevo;
                     numeroPacientes++;
+                    numUrgencias++;
                     break;
 
                 case 0:
